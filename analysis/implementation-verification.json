@@ -1,0 +1,96 @@
+{
+  "version": "0.2.0",
+  "checked_at": "2026-12-25T10:02:37.528222+00:00",
+  "upstream_commit": "58b7d0cc3491998b4d1d8a1155340c4c4661f6af",
+  "remote_writes": [],
+  "runtime": {
+    "os": "Windows",
+    "python": "3.13.12",
+    "packages": {
+      "fastapi": "0.168.4",
+      "uvicorn": "0.58.0",
+      "pydantic": "2.14.4",
+      "pypdf": "7.4.2",
+      "httpx": "0.29.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "checks": {
+    "backend_pytest": {
+      "passed": 27
+    },
+    "frontend_vitest": {
+      "passed": 10
+    },
+    "frontend_typecheck_and_build": "passed",
+    "frontend_format": "passed",
+    "reference_audit_tests": {
+      "passed": 5
+    },
+    "upstream_pure_modules": {
+      "passed": 12
+    },
+    "reference_snapshot": "clean",
+    "copied_files_unchanged": 25,
+    "windows_launcher": "checked",
+    "windows_stop_script": "checked",
+    "pip_check": "passed"
+  },
+  "not_verified": [
+    "visual_browser_acceptance_blocked_by_origin_approval",
+    "live_model_provider",
+    "linux_runtime",
+    "real_profile_and_extraction_quality"
+  ],
+  "browser_block": "Browser approval review declined access to http://127.0.0.1:8765. No alternate browser surface was used.",
+  "files": [
+    {
+      "upstream_path": "frontend/src/shared/ui/ConfirmDialog.vue",
+      "target": "frontend/src/shared/ui/ConfirmDialog.vue",
+      "upstream_sha256": "2f4cdb4251f1a295dfb572ac713f4122bd9459be184e251184e173d528c79619",
+      "target_sha256": "e60e159daea5120283e769b119406423f365b416901b99eedffeb16f0f9b867f",
+      "license": "LicenseRef-MITNC-1.0",
+      "adapted": true
+    },
+    {
+      "upstream_path": "frontend/src/shared/ui/EmptyState.vue",
+      "target": "frontend/src/shared/ui/EmptyState.vue",
+      "upstream_sha256": "a0e2ba3c2149aea1b169b9a4a3bf49c4010095a9b3d5695e5867aae9f8576b49",
+      "target_sha256": "72271bf211b9ea43dc5cce9fa123c3b7a619c759e7cedf6b96d93c64875515c9",
+      "license": "LicenseRef-MITNC-1.0",
+      "adapted": true
+    },
+    {
+      "upstream_path": "frontend/src/shared/ui/SectionCard.vue",
+      "target": "frontend/src/shared/ui/SectionCard.vue",
+      "upstream_sha256": "92c29c156ad4548a4f6a52fc301f9c9b7a5700c01aefbb0a6033d229312d10ad",
+      "target_sha256": "1b00ce2406d8df493a7005b28fb6b9599f03b38fd1b369ef8e8d23679b1d1418",
+      "license": "LicenseRef-MITNC-1.0",
+      "adapted": true
+    },
+    {
+      "upstream_path": "frontend/src/shared/ui/StatusBadge.vue",
+      "target": "frontend/src/shared/ui/StatusBadge.vue",
+      "upstream_sha256": "2937263cbcb4777fa1e8e65f0fdc5b4fe3699725053ec2019173e2ee2a73a344",
+      "target_sha256": "e0590491d5ec4519088b896b2ada746dff361532b9d519e13c3bfad95a930b9f",
+      "license": "LicenseRef-MITNC-1.0",
+      "adapted": true
+    },
+    {
+      "upstream_path": "frontend/src/shared/api/http.ts",
+      "target": "frontend/src/shared/api/http.ts",
+      "upstream_sha256": "6ed8487cdc84dff4a72bde6ad9278a6278d41d96798276418000ca7d8ae8577d",
+      "target_sha256": "08b6f3d89b6f35f7e20fccf1b5b2c3b4e3585522bda48bb52599c61a6c9f4ed5",
+      "license": "LicenseRef-MITNC-1.0",
+      "adapted": true
+    },
+    {
+      "upstream_path": "frontend/src/shared/format/time.ts",
+      "target": "frontend/src/shared/format/time.ts",
+      "upstream_sha256": "67cca11d4a2ed19d0caadef797a89630941d3267b84a2d675675b74cce371f91",
+      "target_sha256": "f0ea796e68a15f6375cf606dcaa02acb25d0bd15341f322e837034e27378732c",
+      "license": "LicenseRef-MITNC-1.0",
+      "adapted": true
+    }
+  ]
+}

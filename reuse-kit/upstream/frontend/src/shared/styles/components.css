@@ -1,0 +1,356 @@
+/* 各工作台页面共用的版式；组件私有样式仍写在各自的单文件组件中。 */
+@layer components {
+  /* 同一行的卡片按各自内容高度排列，避免短卡片被拉高后内部出现大片空白。 */
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 17px;
+  }
+  /* 需要等高的行（例如首页横幅与旁边的卡片）显式声明。 */
+  .page-grid--stretch {
+    align-items: stretch;
+  }
+  .page-grid + .page-grid {
+    margin-top: 18px;
+  }
+  .span-8 {
+    grid-column: span 8;
+  }
+  .span-7 {
+    grid-column: span 7;
+  }
+  .span-6 {
+    grid-column: span 6;
+  }
+  .span-5 {
+    grid-column: span 5;
+  }
+  .span-4 {
+    grid-column: span 4;
+  }
+  .span-12 {
+    grid-column: span 12;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #5f71d6;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .text-link:hover {
+    color: #3149bd;
+  }
+  /* 卡片内的一行可点击条目：主信息在左，状态与时间在右。 */
+  .row-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    border-radius: 12px;
+    color: var(--color-ink);
+  }
+  a.row-item:hover {
+    background: rgb(255 255 255 / 70%);
+  }
+  .row-list > li + li {
+    border-top: 1px solid rgb(32 42 67 / 6%);
+  }
+  .row-item__main {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .row-item__title {
+    display: block;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row-item__meta {
+    display: block;
+    overflow: hidden;
+    margin-top: 2px;
+    color: var(--color-subtle);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row-item__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-align: right;
+  }
+  .row-item__side .is-urgent {
+    color: var(--color-warning);
+    font-weight: 750;
+  }
+  .tint-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .tint-icon--blue {
+    background: var(--tint-blue-bg);
+    color: var(--tint-blue);
+  }
+  .tint-icon--green {
+    background: var(--tint-green-bg);
+    color: var(--tint-green);
+  }
+  .tint-icon--orange {
+    background: var(--tint-orange-bg);
+    color: var(--tint-orange);
+  }
+  .tint-icon--pink {
+    background: var(--tint-pink-bg);
+    color: var(--tint-pink);
+  }
+  @media (max-width: 1120px) {
+    .span-8,
+    .span-7 {
+      grid-column: span 7;
+    }
+    .span-5,
+    .span-4 {
+      grid-column: span 5;
+    }
+  }
+  @media (max-width: 860px) {
+    .page-grid > * {
+      grid-column: span 12;
+    }
+  }
+  /* 窄屏时右侧信息换到第二行，主标题不被挤压截断。 */
+  @media (max-width: 480px) {
+    .row-item {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .row-item__side {
+      flex-basis: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+    .row-item:has(> .tint-icon) > .row-item__side {
+      padding-left: 50px;
+    }
+  }
+  @media (max-width: 690px) {
+    .page-grid {
+      gap: 14px;
+    }
+    .page-grid + .page-grid {
+      margin-top: 14px;
+    }
+  }
+}
+
+/*
+ * 页面进入时的一次性入场：直接子元素依次淡入上移，只改变 transform 与 opacity。
+ * 起始的隐藏状态只写在关键帧里；减弱动态效果时由全局规则把时长压到近乎为零。
+ */
+@layer components {
+  .stagger > * {
+    animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .stagger > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .stagger > :nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .stagger > :nth-child(n + 5) {
+    animation-delay: 0.2s;
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/*
+ * 顶栏弹出面板（通知、账号、工作台、更多）：白底圆角卡片，从触发按钮下方展开。
+ * 只做一次性淡入，减弱动态效果时由全局规则压到近乎为零。
+ */
+@layer components {
+  .popover-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 40;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    padding: 6px;
+    border: 1px solid #e7ebf4;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 24px 60px -18px rgb(41 59 108 / 32%);
+    animation: popover-in 0.15s ease-out;
+  }
+  .popover-panel__title {
+    padding: 8px 10px 6px;
+    color: var(--color-subtle);
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .popover-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 650;
+    text-align: left;
+  }
+  .popover-item:hover {
+    background: var(--color-hover);
+  }
+  .popover-item[aria-current='true'],
+  .popover-item[aria-current='page'] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+  }
+  .popover-divider {
+    height: 1px;
+    margin: 6px 4px;
+    background: rgb(32 42 67 / 7%);
+  }
+  @keyframes popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/*
+ * 工作台面板：固定高度的玻璃卡片，标题栏（含页签）+ 独立滚动的内容区 + 可选的底栏。
+ * 多个面板并排时高度一致，内容多的面板在自己内部滚动。
+ */
+@layer components {
+  .pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--glass-card-edge);
+    border-radius: var(--radius-card);
+    background: var(--glass-card);
+    box-shadow: var(--glass-card-shadow);
+  }
+  .pane__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 14px 0 8px;
+    border-bottom: 1px solid rgb(32 42 67 / 7%);
+  }
+  .pane__title {
+    padding-left: 10px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .pane__tabs {
+    display: flex;
+    align-self: stretch;
+    gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pane__tab {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 0 11px;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  .pane__tab:hover {
+    color: var(--color-ink);
+  }
+  .pane__tab[aria-selected='true'] {
+    color: var(--color-primary-hover);
+  }
+  .pane__tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary);
+  }
+  .pane__badge {
+    min-width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-danger);
+  }
+  .pane__body {
+    flex: 1;
+    min-height: 0;
+    padding: 16px 18px;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #d3d9ea transparent;
+  }
+  .pane__foot {
+    padding: 12px 16px 14px;
+    border-top: 1px solid rgb(32 42 67 / 7%);
+  }
+}
+
+/* 只给读屏软件的文字（如输入框的说明）；各组件不必再各自定义。 */
+@layer components {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

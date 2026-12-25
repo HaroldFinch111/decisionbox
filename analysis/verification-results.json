@@ -1,0 +1,13 @@
+{
+  "snapshot_commit": "58b7d0cc3491998b4d1d8a1155340c4c4661f6af",
+  "local_markdown_links_checked": 6,
+  "missing_local_links": [],
+  "python_source_syntax_files": 658,
+  "python_source_syntax_errors": 0,
+  "pure_module_tests_passed": 12,
+  "audit_script_tests_passed": 5,
+  "upstream_integration_tests_executed": false,
+  "upstream_frontend_build_executed": false,
+  "remote_write_operations": [],
+  "full_application_implemented": false
+}

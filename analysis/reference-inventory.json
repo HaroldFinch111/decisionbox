@@ -1,0 +1,1251 @@
+{
+  "upstream": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2",
+  "commit": "58b7d0cc3491998b4d1d8a1155340c4c4661f6af",
+  "commit_date": "2026-12-22T16:29:57+08:00",
+  "tracked_files": 1122,
+  "top_level_counts": {
+    ".editorconfig": 1,
+    ".env.example": 1,
+    ".gitignore": 1,
+    "AGENTS.md": 1,
+    "LICENSE": 1,
+    "README.md": 1,
+    "backend": 638,
+    "compose.amd.yaml": 1,
+    "compose.yaml": 1,
+    "deploy": 1,
+    "docs": 22,
+    "experiment-runner": 16,
+    "frontend": 390,
+    "scripts": 47
+  },
+  "frontend_vue_files": 185,
+  "frontend_test_files": 77,
+  "backend_test_files": 188,
+  "backend_migrations": 75,
+  "python_files_parsed": 658,
+  "python_syntax_errors": [],
+  "tracked_worktree_clean": true,
+  "new_files_in_snapshot": [],
+  "actions": {
+    "remote_reads": [
+      "git clone --depth 1"
+    ],
+    "remote_writes": [],
+    "upstream_runtime_started": false,
+    "model_requests": 0
+  },
+  "scope": "全量文件清单与 Python 语法扫描，重点模块静态审阅。没有逐行审阅全仓，也没有执行上游后端、浏览器或模型测试。",
+  "modules": [
+    {
+      "id": "basic-ui",
+      "name": "通用工作台组件",
+      "action": "直接复用后调整视觉",
+      "priority": "P0",
+      "target": "候选卡片容器、空状态、加载状态、人工确认弹窗",
+      "adaptation": "保留组件行为，按新品牌调整主题变量。确认已验证经验时显示来源、条件与用户确认内容。",
+      "evidence": [
+        {
+          "path": "frontend/src/shared/ui/SectionCard.vue",
+          "marker": "defineProps",
+          "line": 2,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/ui/SectionCard.vue#L2",
+          "sha256": "92c29c156ad4548a4f6a52fc301f9c9b7a5700c01aefbb0a6033d229312d10ad"
+        },
+        {
+          "path": "frontend/src/shared/ui/ConfirmDialog.vue",
+          "marker": "function sync",
+          "line": 26,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/ui/ConfirmDialog.vue#L26",
+          "sha256": "2f4cdb4251f1a295dfb572ac713f4122bd9459be184e251184e173d528c79619"
+        },
+        {
+          "path": "frontend/src/shared/ui/LoadState.vue",
+          "marker": "const slow",
+          "line": 9,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/ui/LoadState.vue#L9",
+          "sha256": "b41e3589572d335192cd1ab8b15afbbf8e4e31d7ba06a7cf117c44b1e260d805"
+        }
+      ],
+      "direct_imports": {
+        "frontend/src/shared/ui/SectionCard.vue": [],
+        "frontend/src/shared/ui/ConfirmDialog.vue": [
+          "vue"
+        ],
+        "frontend/src/shared/ui/LoadState.vue": [
+          "@lucide/vue",
+          "vue"
+        ]
+      }
+    },
+    {
+      "id": "http-client",
+      "name": "请求、错误与上传进度",
+      "action": "直接复用通用部分",
+      "priority": "P0",
+      "target": "统一 API 客户端",
+      "adaptation": "统一新接口响应格式，移除教学与登录专用提示。uploadForm 目前强制 token，需要配合新的鉴权方案。",
+      "evidence": [
+        {
+          "path": "frontend/src/shared/api/http.ts",
+          "marker": "export async function request<T>",
+          "line": 66,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/api/http.ts#L66",
+          "sha256": "6ed8487cdc84dff4a72bde6ad9278a6278d41d96798276418000ca7d8ae8577d"
+        },
+        {
+          "path": "frontend/src/shared/api/http.ts",
+          "marker": "export function uploadForm",
+          "line": 158,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/api/http.ts#L158",
+          "sha256": "6ed8487cdc84dff4a72bde6ad9278a6278d41d96798276418000ca7d8ae8577d"
+        },
+        {
+          "path": "frontend/src/shared/api/useAsync.ts",
+          "marker": "export function useAsync",
+          "line": 5,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/api/useAsync.ts#L5",
+          "sha256": "31f196c637d69f4540001c1701bafc03886181c4c912cf86fe24a476f2477cf6"
+        }
+      ],
+      "tests": [
+        "frontend/src/shared/api/__tests__/http.spec.ts",
+        "frontend/src/shared/api/__tests__/uploadForm.spec.ts"
+      ],
+      "direct_imports": {
+        "frontend/src/shared/api/http.ts": [],
+        "frontend/src/shared/api/useAsync.ts": [
+          "./http",
+          "vue"
+        ]
+      }
+    },
+    {
+      "id": "attachment-front",
+      "name": "资料上传草稿与文件卡片",
+      "action": "拆分鉴权依赖后复用",
+      "priority": "P0",
+      "target": "资料导入面板",
+      "adaptation": "useAttachmentDraft 保留状态与 epoch，下载函数改为注入适配器。删除 FPGA 扩展名偏好，按首版支持格式收窄。",
+      "evidence": [
+        {
+          "path": "frontend/src/shared/files/attachments.ts",
+          "marker": "export function useAttachmentDraft",
+          "line": 82,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/files/attachments.ts#L82",
+          "sha256": "f6f255aa8757c05fc6077af11dd6717a24c406d711e1ee8a8884b63067f7bd45"
+        },
+        {
+          "path": "frontend/src/shared/ui/FileCard.vue",
+          "marker": "const props",
+          "line": 11,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/ui/FileCard.vue#L11",
+          "sha256": "bf67e37bc7575e525dfc209631e98523dc975fa072a6e7e76ba961ce4d4bb87c"
+        },
+        {
+          "path": "frontend/src/shared/ui/FileDropOverlay.vue",
+          "marker": "function onDrop",
+          "line": 59,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/ui/FileDropOverlay.vue#L59",
+          "sha256": "b087a2411e7bc183f660200e05326b9e72437b1dae0cd94e444c6523d74265eb"
+        }
+      ],
+      "tests": [
+        "frontend/src/shared/files/__tests__/attachments.spec.ts",
+        "frontend/src/shared/files/__tests__/fileKinds.spec.ts"
+      ],
+      "direct_imports": {
+        "frontend/src/shared/files/attachments.ts": [
+          "../../features/auth/session",
+          "../api/http",
+          "./fileKinds",
+          "vue"
+        ],
+        "frontend/src/shared/ui/FileCard.vue": [
+          "../files/fileKinds",
+          "@lucide/vue",
+          "vue"
+        ],
+        "frontend/src/shared/ui/FileDropOverlay.vue": [
+          "@lucide/vue",
+          "vue"
+        ]
+      }
+    },
+    {
+      "id": "attachment-parser",
+      "name": "受限文档解析与不可变缓存",
+      "action": "改造后迁移",
+      "priority": "P0",
+      "target": "原始资料与可定位原文片段",
+      "adaptation": "补 document_revision、segment_id、页码和字符范围。保留原文件与解析版本。Linux resource、prctl、seccomp 和 killpg 需要 Linux 运行环境。",
+      "evidence": [
+        {
+          "path": "backend/app/services/attachments/parsers.py",
+          "marker": "def parse(",
+          "line": 159,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/attachments/parsers.py#L159",
+          "sha256": "47a4548a184d3bace5dfe2a92d59be9a85e67cbc87218ccb50d2293e4d30a598"
+        },
+        {
+          "path": "backend/app/services/attachments/service.py",
+          "marker": "async def parse(",
+          "line": 25,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/attachments/service.py#L25",
+          "sha256": "139ebfff8b0bafc9dadc659dc9140ed2e9f9b18fd835d4a350421ed52513e0d3"
+        },
+        {
+          "path": "backend/app/services/attachments/service.py",
+          "marker": "def context(",
+          "line": 110,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/attachments/service.py#L110",
+          "sha256": "139ebfff8b0bafc9dadc659dc9140ed2e9f9b18fd835d4a350421ed52513e0d3"
+        },
+        {
+          "path": "backend/app/services/attachments/worker.py",
+          "marker": "def constrain(",
+          "line": 12,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/attachments/worker.py#L12",
+          "sha256": "43c455a07a7e3b49b7c55705a1779475967c4e5e81683c671471a46d9e3cd260"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_attachment_parsers.py",
+        "backend/tests/test_chat_attachments.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/attachments/parsers.py": [
+          "PIL",
+          "app.services.attachments",
+          "app.services.engineering.wave",
+          "base64",
+          "defusedxml.ElementTree",
+          "docx",
+          "io",
+          "json",
+          "math",
+          "openpyxl",
+          "pathlib",
+          "pptx",
+          "pypdf",
+          "pypdfium2",
+          "re",
+          "stat",
+          "typing",
+          "warnings",
+          "zipfile"
+        ],
+        "backend/app/services/attachments/service.py": [
+          "anyio",
+          "app.services.attachments",
+          "app.services.attachments.parsers",
+          "app.services.files",
+          "asyncio",
+          "base64",
+          "contextlib",
+          "fastapi",
+          "fastapi.responses",
+          "json",
+          "os",
+          "pathlib",
+          "signal",
+          "sys",
+          "typing",
+          "urllib.parse"
+        ],
+        "backend/app/services/attachments/worker.py": [
+          "app.services.attachments",
+          "app.services.attachments.parsers",
+          "ctypes",
+          "errno",
+          "json",
+          "logging",
+          "pathlib",
+          "resource",
+          "sys"
+        ]
+      }
+    },
+    {
+      "id": "private-storage",
+      "name": "私有对象存储与下载",
+      "action": "抽取接口后复用",
+      "priority": "P0",
+      "target": "原文件保留与权限下载",
+      "adaptation": "FileStorageClient 可作为 S3 适配器起点，files.py 的提交业务和权限分支不迁移。单用户本地目录实现是可选方案。",
+      "evidence": [
+        {
+          "path": "backend/app/services/files.py",
+          "marker": "class FileStorageClient",
+          "line": 52,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/files.py#L52",
+          "sha256": "fcf373379b27b2dab8159f21f02dd25c91cf9bc628af6551f8beb4991fe367c5"
+        },
+        {
+          "path": "backend/app/services/attachments/service.py",
+          "marker": "async def download(",
+          "line": 169,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/attachments/service.py#L169",
+          "sha256": "139ebfff8b0bafc9dadc659dc9140ed2e9f9b18fd835d4a350421ed52513e0d3"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_storage_resilience.py",
+        "backend/tests/test_retained_file_access.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/files.py": [
+          "__future__",
+          "anyio",
+          "app.core.config",
+          "app.db.models.assessment",
+          "app.db.models.audit",
+          "app.db.models.file",
+          "app.db.models.submission",
+          "app.db.models.user",
+          "app.schemas.common",
+          "app.services.assessment_network",
+          "app.services.assessment_rules",
+          "app.services.assessment_upload_window",
+          "app.services.assessments",
+          "app.services.classroom",
+          "app.services.course_homeworks",
+          "app.services.permissions",
+          "app.services.submission_access",
+          "app.services.submission_sources",
+          "collections.abc",
+          "contextlib",
+          "dataclasses",
+          "datetime",
+          "fastapi",
+          "functools",
+          "io",
+          "minio",
+          "minio.commonconfig",
+          "minio.error",
+          "os",
+          "pathlib",
+          "sqlalchemy",
+          "sqlalchemy.ext.asyncio",
+          "typing",
+          "urllib.parse",
+          "urllib3",
+          "urllib3.exceptions",
+          "uuid"
+        ],
+        "backend/app/services/attachments/service.py": [
+          "anyio",
+          "app.services.attachments",
+          "app.services.attachments.parsers",
+          "app.services.files",
+          "asyncio",
+          "base64",
+          "contextlib",
+          "fastapi",
+          "fastapi.responses",
+          "json",
+          "os",
+          "pathlib",
+          "signal",
+          "sys",
+          "typing",
+          "urllib.parse"
+        ]
+      }
+    },
+    {
+      "id": "durable-runs",
+      "name": "幂等任务、领取与重启恢复",
+      "action": "抽取状态机并替换业务依赖",
+      "priority": "P0",
+      "target": "资料提取与对照任务",
+      "adaptation": "保留请求摘要、租约、attempts 和旧执行结果隔离，移除考试、题库和课程额度依赖。当前 SQL 依赖 PostgreSQL advisory lock 与 skip_locked。",
+      "evidence": [
+        {
+          "path": "backend/app/services/tutor/service.py",
+          "marker": "async def accept(",
+          "line": 141,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/service.py#L141",
+          "sha256": "f8b9b99e3b9b4d0aa18569c1c666b21579e0eb21677ea634f1e312aa37bd68fa"
+        },
+        {
+          "path": "backend/app/services/tutor/service.py",
+          "marker": "async def claim(",
+          "line": 638,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/service.py#L638",
+          "sha256": "f8b9b99e3b9b4d0aa18569c1c666b21579e0eb21677ea634f1e312aa37bd68fa"
+        },
+        {
+          "path": "backend/app/services/ai_runs.py",
+          "marker": "async def recover(",
+          "line": 25,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/ai_runs.py#L25",
+          "sha256": "868056977acdb06db649d370fe8a75e321e7bfa4e602821db2519463035d373a"
+        },
+        {
+          "path": "backend/app/services/ai_runs.py",
+          "marker": "def owns_attempt(",
+          "line": 20,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/ai_runs.py#L20",
+          "sha256": "868056977acdb06db649d370fe8a75e321e7bfa4e602821db2519463035d373a"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_tutor_restart.py",
+        "backend/tests/test_background_cancellation.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/tutor/service.py": [
+          "app.core.config",
+          "app.db.models.audit",
+          "app.db.models.engineering",
+          "app.db.models.tutor",
+          "app.db.models.user",
+          "app.db.session",
+          "app.schemas.tutor_quiz",
+          "app.services.agents",
+          "app.services.agents.history",
+          "app.services.agents.profile",
+          "app.services.ai_quota",
+          "app.services.ai_runs",
+          "app.services.attachments",
+          "app.services.background",
+          "app.services.chat_moderation",
+          "app.services.engineering.storage",
+          "app.services.files",
+          "app.services.identity",
+          "app.services.ross",
+          "app.services.ross.link_sync",
+          "app.services.tutor",
+          "app.services.tutor.boundaries",
+          "app.services.tutor.config",
+          "app.services.tutor.context",
+          "app.services.tutor.knowledge",
+          "app.services.tutor.model_gateway",
+          "app.services.tutor.pipeline",
+          "app.services.tutor.platform_tools",
+          "app.services.tutor.practice_guidance",
+          "app.services.tutor.recommend",
+          "asyncio",
+          "contextlib",
+          "dataclasses",
+          "datetime",
+          "fastapi",
+          "hashlib",
+          "json",
+          "logging",
+          "pathlib",
+          "sqlalchemy",
+          "sqlalchemy.ext.asyncio",
+          "time",
+          "typing",
+          "uuid"
+        ],
+        "backend/app/services/ai_runs.py": [
+          "app.db.models.engineering",
+          "app.db.models.tutor",
+          "app.db.session",
+          "contextvars",
+          "datetime",
+          "sqlalchemy",
+          "time",
+          "typing",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "id": "task-progress",
+      "name": "任务进度、轮询与事件游标",
+      "action": "改造后复用",
+      "priority": "P0",
+      "target": "刷新后恢复审阅任务进度",
+      "adaptation": "首版可沿用前端轮询。原页面并未使用 SSE 主动连接，后端另有 SSE 事件接口，且屏蔽正文 delta。阶段文案替换为资料审阅阶段。",
+      "evidence": [
+        {
+          "path": "frontend/src/features/tutor/TutorPage.vue",
+          "marker": "function poll(",
+          "line": 254,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/TutorPage.vue#L254",
+          "sha256": "cc7b74a429c11e669b04718e987fba3451caa8ba1a98b8e033b0afffa4a25fb7"
+        },
+        {
+          "path": "backend/app/api/routes/tutor.py",
+          "marker": "async def stream(",
+          "line": 285,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/api/routes/tutor.py#L285",
+          "sha256": "84eb71247b8db7a71760f3eaf9a6e7033a3ad658c444de5d250abd8574d404e0"
+        },
+        {
+          "path": "frontend/src/features/tutor/tutor.ts",
+          "marker": "export const STAGE_LABEL",
+          "line": 30,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/tutor.ts#L30",
+          "sha256": "6ebdd54d3d9a307e604d3e5ee1ca4c472f37cd41a2c069b94f8c850e9cd6eb65"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_tutor_api.py",
+        "backend/tests/test_stream_capacity.py"
+      ],
+      "direct_imports": {
+        "frontend/src/features/tutor/TutorPage.vue": [
+          "../../shared/api/http",
+          "../../shared/ui/ConfirmDialog.vue",
+          "../../shared/ui/usePopover",
+          "../auth/session",
+          "../learn/home",
+          "../practice/progress",
+          "./api",
+          "./components/AskComposer.vue",
+          "./components/KnowledgePicker.vue",
+          "./components/LabDialog.vue",
+          "./components/ModelPicker.vue",
+          "./components/TurnView.vue",
+          "./examples",
+          "./knowledge",
+          "./markdown",
+          "./quiz",
+          "./sourceRefresh",
+          "./tutor",
+          "@lucide/vue",
+          "vue",
+          "vue-router"
+        ],
+        "backend/app/api/routes/tutor.py": [
+          "app.api.routes.platform_feedback",
+          "app.api.routes.stream",
+          "app.core.config",
+          "app.core.dependencies",
+          "app.core.responses",
+          "app.db.models.tutor",
+          "app.db.models.user",
+          "app.db.session",
+          "app.schemas.tutor",
+          "app.schemas.tutor_quiz",
+          "app.services.agents",
+          "app.services.agents.keys",
+          "app.services.ai_quota",
+          "app.services.attachments",
+          "app.services.files",
+          "app.services.ross",
+          "app.services.ross.link_sync",
+          "app.services.tutor",
+          "app.services.tutor.boundaries",
+          "app.services.tutor.config",
+          "app.services.tutor.context",
+          "app.services.tutor.knowledge",
+          "app.services.tutor.service",
+          "app.services.tutor.stats",
+          "asyncio",
+          "collections.abc",
+          "datetime",
+          "fastapi",
+          "fastapi.exceptions",
+          "fastapi.routing",
+          "pydantic",
+          "pydantic_core",
+          "sqlalchemy",
+          "sqlalchemy.ext.asyncio",
+          "sse_starlette.sse",
+          "starlette.responses",
+          "typing",
+          "uuid"
+        ],
+        "frontend/src/features/tutor/tutor.ts": [
+          "../../shared/browser",
+          "./api"
+        ]
+      }
+    },
+    {
+      "id": "model-gateway",
+      "name": "有预算的模型调用网关",
+      "action": "保留可靠性机制并替换配置",
+      "priority": "P0",
+      "target": "单个候选提取与对照模型服务",
+      "adaptation": "原实现绑定硅基流动、教学隐私策略和用量记录。需要供应商适配器、严格候选 schema、显式出站确认和有限重试。",
+      "evidence": [
+        {
+          "path": "backend/app/services/tutor/model_gateway.py",
+          "marker": "class Budget",
+          "line": 100,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/model_gateway.py#L100",
+          "sha256": "9de96528b44a9729419e0feec6df990ae707d77fcfd0c12827ff535e35d5bd6b"
+        },
+        {
+          "path": "backend/app/services/tutor/model_gateway.py",
+          "marker": "class ModelGateway",
+          "line": 119,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/model_gateway.py#L119",
+          "sha256": "9de96528b44a9729419e0feec6df990ae707d77fcfd0c12827ff535e35d5bd6b"
+        },
+        {
+          "path": "backend/app/services/tutor/model_gateway.py",
+          "marker": "async def call(",
+          "line": 190,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/model_gateway.py#L190",
+          "sha256": "9de96528b44a9729419e0feec6df990ae707d77fcfd0c12827ff535e35d5bd6b"
+        },
+        {
+          "path": "backend/app/services/agents/keys.py",
+          "marker": "def agent_key(",
+          "line": 12,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/keys.py#L12",
+          "sha256": "916fb3e3c86ae3758695f1a75c64edbef4323e3a6fbea122aad784679470e547"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_agent_call_reliability.py",
+        "backend/tests/test_tutor_pipeline_reliability.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/tutor/model_gateway.py": [
+          "app.core.config",
+          "app.services.agents.compression",
+          "app.services.agents.keys",
+          "app.services.tutor.boundaries",
+          "app.services.tutor.config",
+          "asyncio",
+          "base64",
+          "collections.abc",
+          "copy",
+          "dataclasses",
+          "datetime",
+          "httpx",
+          "json",
+          "time",
+          "typing"
+        ],
+        "backend/app/services/agents/keys.py": [
+          "app.core.config",
+          "logging",
+          "pydantic"
+        ]
+      }
+    },
+    {
+      "id": "profile-evidence",
+      "name": "证据画像与逐字校验",
+      "action": "迁移校验思想并重建字段模型",
+      "priority": "P0",
+      "target": "画像条目与经验草案",
+      "adaptation": "grounded 校验值得借用。原字段是语言、板卡与时间，无法表达现行方法、条件、漏洞和验证状态。不能把原自动写入行为直接迁移。",
+      "evidence": [
+        {
+          "path": "backend/app/services/agents/profile.py",
+          "marker": "class Proposal",
+          "line": 33,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/profile.py#L33",
+          "sha256": "40f14e3755f53c583fde371dd4b098875acae4f974ba6ac0bcf0decccf2a0b64"
+        },
+        {
+          "path": "backend/app/services/agents/profile.py",
+          "marker": "def grounded(",
+          "line": 124,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/profile.py#L124",
+          "sha256": "40f14e3755f53c583fde371dd4b098875acae4f974ba6ac0bcf0decccf2a0b64"
+        },
+        {
+          "path": "backend/app/services/agents/profile_worker.py",
+          "marker": "current.facts =",
+          "line": 98,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/profile_worker.py#L98",
+          "sha256": "997b0fd93cab6aac3ebf7e3201530db0c09295507788b958156b3917a9c5e072"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_agents.py",
+        "backend/tests/test_agent_profiles_api.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/agents/profile.py": [
+          "app.services.tutor.boundaries",
+          "app.services.tutor.model_gateway",
+          "datetime",
+          "json",
+          "pydantic",
+          "re",
+          "typing"
+        ],
+        "backend/app/services/agents/profile_worker.py": [
+          "app.db.models.tutor",
+          "app.db.models.user",
+          "app.db.session",
+          "app.services.agents.profile",
+          "app.services.agents.profile_store",
+          "app.services.background",
+          "app.services.business_meter",
+          "app.services.identity",
+          "app.services.tutor.config",
+          "app.services.tutor.context",
+          "app.services.tutor.model_gateway",
+          "app.services.tutor.service",
+          "asyncio",
+          "datetime",
+          "fastapi",
+          "logging",
+          "sqlalchemy",
+          "time",
+          "typing",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "id": "profile-concurrency",
+      "name": "画像版本、人工更正与旧任务失效",
+      "action": "迁移并增加人工确认事务",
+      "priority": "P0",
+      "target": "ProfileRevision 与提案确认",
+      "adaptation": "revision 阻止过期写入，generation 阻止删除或重置后的旧任务复活。AI 只写 Proposal，确认接口校验版本后追加经验和事件。",
+      "evidence": [
+        {
+          "path": "backend/app/services/agents/profile_store.py",
+          "marker": "async def patch(",
+          "line": 26,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/profile_store.py#L26",
+          "sha256": "bc821a9c51cd7d68ce5ec8dc8bcebd07988aabe9f7a3cad9d64d8aa8fb21098e"
+        },
+        {
+          "path": "backend/app/services/agents/profile_store.py",
+          "marker": "row.generation =",
+          "line": 71,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/profile_store.py#L71",
+          "sha256": "bc821a9c51cd7d68ce5ec8dc8bcebd07988aabe9f7a3cad9d64d8aa8fb21098e"
+        },
+        {
+          "path": "backend/app/db/models/tutor.py",
+          "marker": "class TutorProfile(",
+          "line": 72,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/db/models/tutor.py#L72",
+          "sha256": "cb77935e78a5eaa69c713c2f0983c775a3f990d7f443109e1cda86fdecc9be0a"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_agent_profiles_api.py",
+        "backend/tests/test_agent_round3.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/agents/profile_store.py": [
+          "app.db.models.submission",
+          "app.db.models.tutor",
+          "app.db.models.user",
+          "app.schemas.tutor",
+          "app.services.agents.profile",
+          "app.services.tutor.context",
+          "app.services.tutor.service",
+          "datetime",
+          "fastapi",
+          "sqlalchemy",
+          "sqlalchemy.ext.asyncio",
+          "typing",
+          "uuid"
+        ],
+        "backend/app/db/models/tutor.py": [
+          "app.db.base",
+          "datetime",
+          "sqlalchemy",
+          "sqlalchemy.dialects.postgresql",
+          "sqlalchemy.orm",
+          "typing",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "id": "citations",
+      "name": "来源编号、引用渲染与跳转",
+      "action": "改造为本地原文定位",
+      "priority": "P0",
+      "target": "候选依据与原文联动",
+      "adaptation": "来源由服务端提供，沿用引用重编号与代码区域避让。现有引用可证明编号存在，不能证明观点受原文支持。需要逐字片段和位置校验。",
+      "evidence": [
+        {
+          "path": "backend/app/services/tutor/boundaries.py",
+          "marker": "def apply_citations(",
+          "line": 421,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/boundaries.py#L421",
+          "sha256": "ebc1c7cf2f5f4015772e3dddf529807af6897c7a1e9d741a50870aa0fd0f1a1c"
+        },
+        {
+          "path": "frontend/src/features/tutor/markdown.ts",
+          "marker": "export function renderAnswer(",
+          "line": 81,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/markdown.ts#L81",
+          "sha256": "a83616471100c264b1413c55776a88c33a83e5f84f3685cbbf875586592ba699"
+        },
+        {
+          "path": "frontend/src/features/tutor/tutor.ts",
+          "marker": "export function focusCitation(",
+          "line": 189,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/tutor.ts#L189",
+          "sha256": "6ebdd54d3d9a307e604d3e5ee1ca4c472f37cd41a2c069b94f8c850e9cd6eb65"
+        },
+        {
+          "path": "frontend/src/features/tutor/components/SourceList.vue",
+          "marker": "const props",
+          "line": 15,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/components/SourceList.vue#L15",
+          "sha256": "215c2f405826ae40473b9ba2f38d497f2577063a4e57dbb6a5f301c4371a42a0"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_ross_citations.py",
+        "frontend/src/features/tutor/__tests__/tutor.spec.ts"
+      ],
+      "direct_imports": {
+        "backend/app/services/tutor/boundaries.py": [
+          "app.services.tutor.config",
+          "collections",
+          "collections.abc",
+          "dataclasses",
+          "fastapi",
+          "re",
+          "typing",
+          "unicodedata",
+          "urllib.parse"
+        ],
+        "frontend/src/features/tutor/markdown.ts": [
+          "../../shared/code/highlight",
+          "../forum/markdown",
+          "dompurify",
+          "markdown-it"
+        ],
+        "frontend/src/features/tutor/tutor.ts": [
+          "../../shared/browser",
+          "./api"
+        ],
+        "frontend/src/features/tutor/components/SourceList.vue": [
+          "../../../shared/url",
+          "../api",
+          "../sourceRefresh",
+          "../tutor",
+          "@lucide/vue",
+          "vue"
+        ]
+      }
+    },
+    {
+      "id": "document-preview",
+      "name": "私有 PDF 逐页预览",
+      "action": "复用并扩展受控页码",
+      "priority": "P1",
+      "target": "资料核对面板",
+      "adaptation": "当前单页 canvas 没有可选文字层或引文高亮，页码是内部状态。增加受控 page 属性或暴露跳页能力，文字高亮需另做文本层。",
+      "evidence": [
+        {
+          "path": "frontend/src/shared/ui/PdfViewer.vue",
+          "marker": "function render(",
+          "line": 42,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/ui/PdfViewer.vue#L42",
+          "sha256": "9edb5c08bca5adad419757c697a80100285db1d06e7823c12661737d1ded89de"
+        },
+        {
+          "path": "frontend/scripts/prepare-pdfjs.mjs",
+          "marker": "for (const directory",
+          "line": 5,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/scripts/prepare-pdfjs.mjs#L5",
+          "sha256": "8519cfc54ab4b6c20e11824c34232eab3ea9d3f4115d6df9a41cf597d52f922b"
+        }
+      ],
+      "direct_imports": {
+        "frontend/src/shared/ui/PdfViewer.vue": [
+          "@lucide/vue",
+          "pdfjs-dist",
+          "pdfjs-dist/build/pdf.worker.min.mjs?url",
+          "vue"
+        ],
+        "frontend/scripts/prepare-pdfjs.mjs": [
+          "node:fs/promises",
+          "node:url"
+        ]
+      }
+    },
+    {
+      "id": "human-review",
+      "name": "不可变内容版本与人工确认",
+      "action": "迁移版本结构并重写业务",
+      "priority": "P0",
+      "target": "候选版本、判断历史与经验确认",
+      "adaptation": "借鉴内容版本、尝试记录、人工动作分表以及 revision/version 冲突校验。社区发布语义改为个人经验确认，身份与通知分支删除。",
+      "evidence": [
+        {
+          "path": "backend/app/db/models/forum.py",
+          "marker": "class ForumRevision(",
+          "line": 88,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/db/models/forum.py#L88",
+          "sha256": "b7ff2ccdff55d34d69d8df3d6f09191498f74061a48091fbd43c99f2422709df"
+        },
+        {
+          "path": "backend/app/db/models/forum.py",
+          "marker": "class ForumModerationAction(",
+          "line": 143,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/db/models/forum.py#L143",
+          "sha256": "b7ff2ccdff55d34d69d8df3d6f09191498f74061a48091fbd43c99f2422709df"
+        },
+        {
+          "path": "backend/app/services/forum_moderation/review.py",
+          "marker": "def check_current(",
+          "line": 128,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/forum_moderation/review.py#L128",
+          "sha256": "f244281025a82ad46ea98a88eb8d93bdec0c46a6b868b5e52df8024d753b86bf"
+        },
+        {
+          "path": "backend/app/services/forum_moderation/review.py",
+          "marker": "async def decide(",
+          "line": 133,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/forum_moderation/review.py#L133",
+          "sha256": "f244281025a82ad46ea98a88eb8d93bdec0c46a6b868b5e52df8024d753b86bf"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_forum_moderation.py",
+        "backend/tests/test_reference_revisions.py"
+      ],
+      "direct_imports": {
+        "backend/app/db/models/forum.py": [
+          "app.db.base",
+          "datetime",
+          "sqlalchemy",
+          "sqlalchemy.dialects.postgresql",
+          "sqlalchemy.orm",
+          "typing",
+          "uuid"
+        ],
+        "backend/app/services/forum_moderation/review.py": [
+          "app.db.models.forum",
+          "app.db.models.user",
+          "app.schemas.forum_moderation",
+          "app.services",
+          "app.services.audit",
+          "app.services.forum",
+          "app.services.forum_identity",
+          "app.services.forum_images",
+          "app.services.forum_moderation.content",
+          "app.services.forum_moderation.notices",
+          "app.services.forum_moderation.settings",
+          "datetime",
+          "fastapi",
+          "sqlalchemy",
+          "sqlalchemy.ext.asyncio",
+          "typing",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "id": "review-queue",
+      "name": "带版本的批量审阅与可恢复筛除队列",
+      "action": "迁移交互规则",
+      "priority": "P1",
+      "target": "候选筛选、批量标记与回看",
+      "adaptation": "保留 expected_version、冲突刷新与 AI 建议独立展示。首版不自动隐藏反例，不使用总质量分替代用户判断。",
+      "evidence": [
+        {
+          "path": "frontend/src/features/admin/circleReview.ts",
+          "marker": "const batchItems",
+          "line": 77,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/admin/circleReview.ts#L77",
+          "sha256": "bcb785f6bc798b2d9a85e0d9a778a63e744c135715767790a2cef3daa5ac7862"
+        },
+        {
+          "path": "frontend/src/features/admin/circleReview.ts",
+          "marker": "export function aiView(",
+          "line": 100,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/admin/circleReview.ts#L100",
+          "sha256": "bcb785f6bc798b2d9a85e0d9a778a63e744c135715767790a2cef3daa5ac7862"
+        },
+        {
+          "path": "frontend/src/features/admin/AdminCircle.vue",
+          "marker": "<script",
+          "line": 1,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/admin/AdminCircle.vue#L1",
+          "sha256": "bbc43c1b4eff28586fadda6f45b70b7e4c70f8d240e23864356750d55c064c91"
+        }
+      ],
+      "tests": [
+        "frontend/src/features/admin/__tests__/circleReview.spec.ts",
+        "backend/tests/test_circle_moderation_rescreen.py"
+      ],
+      "direct_imports": {
+        "frontend/src/features/admin/circleReview.ts": [
+          "../auth/session",
+          "../circle/circle"
+        ],
+        "frontend/src/features/admin/AdminCircle.vue": [
+          "../../shared/api/http",
+          "../../shared/ui/ConfirmDialog.vue",
+          "../../shared/ui/PageHeader.vue",
+          "../../shared/ui/QueueEmpty.vue",
+          "../circle/api",
+          "../circle/circle",
+          "../circle/components/CircleByline.vue",
+          "./ReviewOverview.vue",
+          "./circleReview",
+          "./pending",
+          "@lucide/vue",
+          "vue",
+          "vue-router"
+        ]
+      }
+    },
+    {
+      "id": "conversation-memory",
+      "name": "按原文片段保留会话记忆",
+      "action": "后置并替换主题规则",
+      "priority": "P2",
+      "target": "长任务中的补充讨论",
+      "adaptation": "借用选择原文编号、预算淘汰和压缩失败保留历史。不能把 3200 字符压缩记忆作为原始资料或证据库。",
+      "evidence": [
+        {
+          "path": "backend/app/services/agents/compression.py",
+          "marker": "class Selection(",
+          "line": 41,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/compression.py#L41",
+          "sha256": "2a44d5f7f6bba2fbe1742ccd07b4539964ad703eebbcf16fde99c3bc2bc3a1a6"
+        },
+        {
+          "path": "backend/app/services/agents/compression.py",
+          "marker": "async def compress(",
+          "line": 168,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/compression.py#L168",
+          "sha256": "2a44d5f7f6bba2fbe1742ccd07b4539964ad703eebbcf16fde99c3bc2bc3a1a6"
+        },
+        {
+          "path": "backend/app/services/agents/compression_worker.py",
+          "marker": "async def",
+          "line": 28,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/compression_worker.py#L28",
+          "sha256": "a81c4c0bea3a453313f2514842fb0e3e9d6f74795a0c1be0540545f1aa0efbe0"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_background_compression.py",
+        "backend/tests/test_long_chat_fixes.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/agents/compression.py": [
+          "app.services.tutor.boundaries",
+          "app.services.tutor.model_gateway",
+          "collections.abc",
+          "copy",
+          "dataclasses",
+          "json",
+          "pydantic",
+          "re",
+          "typing"
+        ],
+        "backend/app/services/agents/compression_worker.py": [
+          "app.db.models.engineering",
+          "app.db.models.experiment",
+          "app.db.models.tutor",
+          "app.db.models.user",
+          "app.db.session",
+          "app.services.agents.compression",
+          "app.services.ai_quota",
+          "app.services.identity",
+          "app.services.tutor.config",
+          "app.services.tutor.context",
+          "app.services.tutor.model_gateway",
+          "app.services.tutor.service",
+          "asyncio",
+          "logging",
+          "sqlalchemy",
+          "time",
+          "typing",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "id": "workbench-layout",
+      "name": "多面板工作台与列表详情联动",
+      "action": "借用布局结构并重建导航",
+      "priority": "P1",
+      "target": "原文、候选与个人经验的三栏工作台",
+      "adaptation": "参考 LabWorkbench 和提交记录的面板滚动及窄屏切换。保留低干扰布局，新建任务导航，排除教学角色、校徽和板卡装饰。",
+      "evidence": [
+        {
+          "path": "frontend/src/features/lab/LabWorkbench.vue",
+          "marker": "<script",
+          "line": 1,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/lab/LabWorkbench.vue#L1",
+          "sha256": "c195a4efd1f0e9d60947fafcf6d96d4bf88307fbbc53e4ff856897cf78860517"
+        },
+        {
+          "path": "frontend/src/shared/styles/theme.css",
+          "marker": "@layer tokens",
+          "line": 1,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/styles/theme.css#L1",
+          "sha256": "ac24e43ed4920d2629a38283ab8f4245815a73c954f545408a57f029ae698889"
+        },
+        {
+          "path": "frontend/src/shared/styles/components.css",
+          "marker": ".page-grid",
+          "line": 4,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/shared/styles/components.css#L4",
+          "sha256": "0fd5fcb83f5947305bc410c27f74cd3656da2d8d978fbea769d8979bf944c8c5"
+        }
+      ],
+      "tests": [
+        "frontend/src/features/lab/__tests__/workbench.spec.ts"
+      ],
+      "direct_imports": {
+        "frontend/src/features/lab/LabWorkbench.vue": [
+          "../../shared/api/http",
+          "../../shared/ui/CodeBlock.vue",
+          "../../shared/ui/usePopover",
+          "../practice/components/CodeEditor.vue",
+          "../practice/markdown",
+          "../practice/wave",
+          "./api",
+          "./assistant",
+          "./assistantApi",
+          "./boards",
+          "./components/AssistantPane.vue",
+          "./components/FilePane.vue",
+          "./components/IpPanel.vue",
+          "./components/PatchView.vue",
+          "./components/PinPanel.vue",
+          "./components/ResultPane.vue",
+          "./components/StepsEditor.vue",
+          "./lab",
+          "./playback",
+          "./ports",
+          "./stimulus",
+          "./workbench",
+          "@lucide/vue",
+          "vue",
+          "vue-router"
+        ],
+        "frontend/src/shared/styles/theme.css": [],
+        "frontend/src/shared/styles/components.css": []
+      }
+    },
+    {
+      "id": "answer-feedback",
+      "name": "轻量反馈与撤销",
+      "action": "改造为候选判断模型",
+      "priority": "P1",
+      "target": "六种候选判断与原因",
+      "adaptation": "保留重复点击撤销与原因选择交互。原点赞字段不能表达条件性有用、冲突、依据不足等，也不会直接进入模型上下文，需另建同意使用反馈规则。",
+      "evidence": [
+        {
+          "path": "frontend/src/features/tutor/feedback.ts",
+          "marker": "export function pick(",
+          "line": 19,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/feedback.ts#L19",
+          "sha256": "9b2b5f3c0e93a69c37f75625c0b5e6a3c1ad12de21dc549b204d171ea96bd9d2"
+        },
+        {
+          "path": "frontend/src/features/tutor/components/FeedbackBar.vue",
+          "marker": "<script",
+          "line": 1,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/frontend/src/features/tutor/components/FeedbackBar.vue#L1",
+          "sha256": "1940ae06f45f0e59f14d5d3579245790422d5468c5fab96d351c7573e9f2517d"
+        }
+      ],
+      "tests": [
+        "frontend/src/features/tutor/__tests__/feedback.spec.ts",
+        "backend/tests/test_tutor_run_feedback.py"
+      ],
+      "direct_imports": {
+        "frontend/src/features/tutor/feedback.ts": [],
+        "frontend/src/features/tutor/components/FeedbackBar.vue": [
+          "../api",
+          "../feedback",
+          "@lucide/vue",
+          "vue"
+        ]
+      }
+    },
+    {
+      "id": "privacy-boundary",
+      "name": "出站最小化与日志控制",
+      "action": "迁移原则并按新资料类型复审",
+      "priority": "P0",
+      "target": "模型资料发送预览与隐私边界",
+      "adaptation": "原 Privacy 针对学号、姓名等教学身份，不保证覆盖私人文档信息。原样摘录校验与脱敏结果须分别记录，模型输入仍可能包含正文中的个人信息。",
+      "evidence": [
+        {
+          "path": "backend/app/services/tutor/boundaries.py",
+          "marker": "class Privacy",
+          "line": 113,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/boundaries.py#L113",
+          "sha256": "ebc1c7cf2f5f4015772e3dddf529807af6897c7a1e9d741a50870aa0fd0f1a1c"
+        },
+        {
+          "path": "backend/app/services/tutor/model_gateway.py",
+          "marker": "trust_env=False",
+          "line": 367,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/tutor/model_gateway.py#L367",
+          "sha256": "9de96528b44a9729419e0feec6df990ae707d77fcfd0c12827ff535e35d5bd6b"
+        },
+        {
+          "path": "backend/app/services/agents/profile_worker.py",
+          "marker": "不记录异常正文",
+          "line": 104,
+          "permalink": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2/blob/58b7d0cc3491998b4d1d8a1155340c4c4661f6af/backend/app/services/agents/profile_worker.py#L104",
+          "sha256": "997b0fd93cab6aac3ebf7e3201530db0c09295507788b958156b3917a9c5e072"
+        }
+      ],
+      "tests": [
+        "backend/tests/test_ai_egress.py",
+        "backend/tests/test_tutor_boundaries.py"
+      ],
+      "direct_imports": {
+        "backend/app/services/tutor/boundaries.py": [
+          "app.services.tutor.config",
+          "collections",
+          "collections.abc",
+          "dataclasses",
+          "fastapi",
+          "re",
+          "typing",
+          "unicodedata",
+          "urllib.parse"
+        ],
+        "backend/app/services/tutor/model_gateway.py": [
+          "app.core.config",
+          "app.services.agents.compression",
+          "app.services.agents.keys",
+          "app.services.tutor.boundaries",
+          "app.services.tutor.config",
+          "asyncio",
+          "base64",
+          "collections.abc",
+          "copy",
+          "dataclasses",
+          "datetime",
+          "httpx",
+          "json",
+          "time",
+          "typing"
+        ],
+        "backend/app/services/agents/profile_worker.py": [
+          "app.db.models.tutor",
+          "app.db.models.user",
+          "app.db.session",
+          "app.services.agents.profile",
+          "app.services.agents.profile_store",
+          "app.services.background",
+          "app.services.business_meter",
+          "app.services.identity",
+          "app.services.tutor.config",
+          "app.services.tutor.context",
+          "app.services.tutor.model_gateway",
+          "app.services.tutor.service",
+          "asyncio",
+          "datetime",
+          "fastapi",
+          "logging",
+          "sqlalchemy",
+          "time",
+          "typing",
+          "uuid"
+        ]
+      }
+    }
+  ]
+}

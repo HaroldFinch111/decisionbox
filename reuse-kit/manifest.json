@@ -1,0 +1,174 @@
+{
+  "upstream": "https://github.com/SRTP-FPGA-AGENT/fpga-tutor-web-v2",
+  "commit": "58b7d0cc3491998b4d1d8a1155340c4c4661f6af",
+  "license": "LicenseRef-MITNC-1.0",
+  "copyright": "Copyright (c) 2026 YaomoHuanyue",
+  "description": "按原路径逐字节复制的前端模块与上游测试，尚未接入决策箱应用。",
+  "file_count": 25,
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "8e6bc5e5269fa88ff71bd43fd10bcc0763913f26e8e4f15a350fee20d0b45dd9",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/api/http.ts",
+      "sha256": "6ed8487cdc84dff4a72bde6ad9278a6278d41d96798276418000ca7d8ae8577d",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/api/useAsync.ts",
+      "sha256": "31f196c637d69f4540001c1701bafc03886181c4c912cf86fe24a476f2477cf6",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/api/__tests__/http.spec.ts",
+      "sha256": "cc835bf4919822c372a7a47b8625f9d165e6b3d6f0844f7175f24d7a4a7007dd",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/api/__tests__/uploadForm.spec.ts",
+      "sha256": "36237f56b74c0f42a156efb28df6087e238fb146e934684923f61a591503df6c",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/files/fileKinds.ts",
+      "sha256": "ef0582485b6232db0bbd7be88ab11560d549e325d00cd38eb756d053bdab199a",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/files/__tests__/fileKinds.spec.ts",
+      "sha256": "189b005c549561a5fa0ddce5fcc314084e6b52d2591283badad2c148f9f116d8",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/url.ts",
+      "sha256": "57509058f167ec59a28d46573692f2c3bfba914e403fbdd771e3251c94a83c1e",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/__tests__/url.spec.ts",
+      "sha256": "1a2e66373c5dc0b2138e12389d78afc415837a26506e687bb16159c414ee3eaa",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/format/time.ts",
+      "sha256": "67cca11d4a2ed19d0caadef797a89630941d3267b84a2d675675b74cce371f91",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/format/__tests__/time.spec.ts",
+      "sha256": "00e115c00b328837feb18f971e3893816b00b694fe2a05200b5efc1e7e79773c",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/ConfirmDialog.vue",
+      "sha256": "2f4cdb4251f1a295dfb572ac713f4122bd9459be184e251184e173d528c79619",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/EmptyState.vue",
+      "sha256": "a0e2ba3c2149aea1b169b9a4a3bf49c4010095a9b3d5695e5867aae9f8576b49",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/LoadState.vue",
+      "sha256": "b41e3589572d335192cd1ab8b15afbbf8e4e31d7ba06a7cf117c44b1e260d805",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/PrimaryButton.vue",
+      "sha256": "2bfbd6c1c10637891d9f56b68ee298c48e9758d1385a7acb01ecf3ba8364c33c",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/SectionCard.vue",
+      "sha256": "92c29c156ad4548a4f6a52fc301f9c9b7a5700c01aefbb0a6033d229312d10ad",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/StatusBadge.vue",
+      "sha256": "2937263cbcb4777fa1e8e65f0fdc5b4fe3699725053ec2019173e2ee2a73a344",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/StatusBar.vue",
+      "sha256": "609c360b9f0cc24477b62608bae68e247fbd955d03a383cb217a8b10700f4dc5",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/FileCard.vue",
+      "sha256": "bf67e37bc7575e525dfc209631e98523dc975fa072a6e7e76ba961ce4d4bb87c",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/FileDropOverlay.vue",
+      "sha256": "b087a2411e7bc183f660200e05326b9e72437b1dae0cd94e444c6523d74265eb",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/PdfViewer.vue",
+      "sha256": "9edb5c08bca5adad419757c697a80100285db1d06e7823c12661737d1ded89de",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/ui/usePopover.ts",
+      "sha256": "e9eb09ceb57f45657d38802ca3361af00b59cd3cf1f43ca45f3a5eec79a7a1ab",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/styles/theme.css",
+      "sha256": "ac24e43ed4920d2629a38283ab8f4245815a73c954f545408a57f029ae698889",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/src/shared/styles/components.css",
+      "sha256": "0fd5fcb83f5947305bc410c27f74cd3656da2d8d978fbea769d8979bf944c8c5",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "path": "frontend/scripts/prepare-pdfjs.mjs",
+      "sha256": "8519cfc54ab4b6c20e11824c34232eab3ea9d3f4115d6df9a41cf597d52f922b",
+      "present": true,
+      "unchanged": true
+    }
+  ],
+  "external_packages": [
+    "@lucide/vue",
+    "pdfjs-dist",
+    "vitest",
+    "vue",
+    "vue-router"
+  ],
+  "missing_relative_imports": [],
+  "limitations": [
+    "导入检查采用静态语法匹配，不替代 TypeScript 编译或 Vue 构建。",
+    "未复制的第三方依赖须独立安装并遵守其各自许可证。",
+    "PDF 字体、CMap 与 wasm 资源由 prepare-pdfjs.mjs 在安装依赖后准备。",
+    "保留的上游 Vitest 测试本轮未执行，离线冒烟测试另列。"
+  ]
+}

@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: HTTPS 来源可正常显示
+ok 1 - HTTPS 来源可正常显示
+  ---
+  duration_ms: 1.08
+  type: 'test'
+  ...
+# Subtest: 拒绝脚本和 data 协议
+ok 2 - 拒绝脚本和 data 协议
+  ---
+  duration_ms: 0.2521
+  type: 'test'
+  ...
+# Subtest: 非 HTTPS、缺失或无效来源返回空值
+ok 3 - 非 HTTPS、缺失或无效来源返回空值
+  ---
+  duration_ms: 0.3061
+  type: 'test'
+  ...
+# Subtest: Windows 路径和大写扩展名可识别
+ok 4 - Windows 路径和大写扩展名可识别
+  ---
+  duration_ms: 0.3589
+  type: 'test'
+  ...
+# Subtest: Word 和 PDF 使用文档类型标签
+ok 5 - Word 和 PDF 使用文档类型标签
+  ---
+  duration_ms: 1.3193
+  type: 'test'
+  ...
+# Subtest: 无扩展名文本与隐藏文件分别处理
+ok 6 - 无扩展名文本与隐藏文件分别处理
+  ---
+  duration_ms: 0.2664
+  type: 'test'
+  ...
+# Subtest: 未知扩展名不误认为支持的文本
+ok 7 - 未知扩展名不误认为支持的文本
+  ---
+  duration_ms: 0.1687
+  type: 'test'
+  ...
+# Subtest: 文本支持行级预览而 PDF 使用独立预览器
+ok 8 - 文本支持行级预览而 PDF 使用独立预览器
+  ---
+  duration_ms: 0.1151
+  type: 'test'
+  ...
+# Subtest: 文件大小支持边界值
+ok 9 - 文件大小支持边界值
+  ---
+  duration_ms: 0.2604
+  type: 'test'
+  ...
+# Subtest: 无效大小返回空提示
+ok 10 - 无效大小返回空提示
+  ---
+  duration_ms: 0.2314
+  type: 'test'
+  ...
+# Subtest: 缺失或无效日期不会显示错误时间
+ok 11 - 缺失或无效日期不会显示错误时间
+  ---
+  duration_ms: 0.5877
+  type: 'test'
+  ...
+# Subtest: 时间显示使用传入时刻进行稳定验证
+ok 12 - 时间显示使用传入时刻进行稳定验证
+  ---
+  duration_ms: 0.4327
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237.3865

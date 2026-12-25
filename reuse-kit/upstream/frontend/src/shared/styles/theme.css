@@ -1,0 +1,183 @@
+@layer tokens, base, components;
+
+/* 取值来自 V2参考/zhixin-smart-tutor-ui/styles.css；次要文字加深以保证对比度。 */
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --color-page: #f7f9fd;
+    --color-surface: #fff;
+    --color-ink: #202a43;
+    --color-ink-soft: #35415d;
+    --color-muted: #66748c;
+    --color-subtle: #8a95a9;
+    --color-line: #e9edf5;
+    --color-card-line: #ebeff6;
+    --color-hover: #f6f8fc;
+    --color-primary: #5367e9;
+    --color-primary-hover: #4154d2;
+    --color-primary-soft: #eef1ff;
+    --color-success: #2f9a72;
+    --color-success-soft: #e8f8f2;
+    /* 校内外身份标签：校内紫色学士帽，校外绿色地球（与登录页注册入口一致）。 */
+    --color-seu: #7a4fb5;
+    --color-seu-ink: #6a3fa5;
+    --color-seu-soft: #f3eefb;
+    --color-external: #2f9e78;
+    --color-external-ink: #1f7a5a;
+    --color-external-soft: #e8f8f2;
+    --color-warning: #c27a2c;
+    --color-warning-soft: #fff5e8;
+    --color-danger: #b22e42;
+    --color-danger-soft: #fff5f6;
+    --tint-blue-bg: #edf1ff;
+    --tint-blue: #5b6feb;
+    --tint-green-bg: #e8f8f1;
+    --tint-green: #2f9e78;
+    --tint-orange-bg: #fff4e8;
+    --tint-orange: #d08a3c;
+    --tint-pink-bg: #fceeff;
+    --tint-pink: #a865c4;
+    --radius-control: 10px;
+    --radius-card: 20px;
+    --shadow-card: 0 12px 30px rgb(27 47 103 / 3.5%);
+    --shadow-raised: 0 9px 23px #344fa015;
+    /* 与登录页一致的画布、玻璃面板与品牌渐变（取值来自 AuthShell）。 */
+    --canvas:
+      radial-gradient(900px 520px at 8% -6%, #e6ebff 0%, rgb(230 235 255 / 0%) 70%),
+      radial-gradient(760px 560px at 96% 4%, #ede8ff 0%, rgb(237 232 255 / 0%) 68%),
+      radial-gradient(1000px 640px at 88% 108%, #e2eaff 0%, rgb(226 234 255 / 0%) 70%),
+      linear-gradient(180deg, #f9fbff 0%, #f4f7fd 100%);
+    --canvas-dots: radial-gradient(#c3ccef 1px, transparent 1.2px);
+    --glass-panel:
+      linear-gradient(rgb(255 255 255 / 76%), rgb(255 255 255 / 64%)) padding-box,
+      linear-gradient(
+          100deg,
+          rgb(138 155 255 / 45%),
+          rgb(255 255 255 / 90%) 35%,
+          rgb(255 255 255 / 90%) 65%,
+          rgb(127 208 255 / 45%)
+        )
+        border-box;
+    --glass-panel-shadow:
+      0 16px 36px -24px rgb(65 84 210 / 45%), inset 0 1px 0 rgb(255 255 255 / 95%);
+    --glass-card: linear-gradient(140deg, rgb(255 255 255 / 84%) 0%, rgb(255 255 255 / 66%) 100%);
+    --glass-card-edge: rgb(255 255 255 / 92%);
+    --glass-card-shadow:
+      0 24px 48px -30px rgb(65 84 210 / 32%), inset 0 1px 0 rgb(255 255 255 / 95%);
+    --surface-inset: rgb(255 255 255 / 58%);
+    --line-inset: #e6eaf5;
+    --brand-gradient: linear-gradient(135deg, #6474f2 0%, #5163e6 55%, #6a5ff0 100%);
+    --hero-gradient: linear-gradient(118deg, #6474f2 0%, #5163e6 50%, #7a62f0 100%);
+    /* 代码统一使用的等宽字体：优先 Windows 自带的 Cascadia / Consolas，避免回退到细而发虚的系统默认字体。 */
+    --font-mono:
+      'JetBrains Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo,
+      'Liberation Mono', 'Noto Sans Mono CJK SC', monospace;
+    /* 浅色代码区与语法高亮配色，与玻璃主题协调。 */
+    --code-bg: rgb(246 248 254 / 92%);
+    --code-line: #e3e8f5;
+    --code-gutter: #a3adc4;
+    --code-ink: #27304d;
+    --code-kw: #4f46d6;
+    --code-num: #b4572a;
+    --code-str: #23825f;
+    --code-com: #8a95a9;
+    --code-pre: #a33ea8;
+    --topbar-height: 78px;
+    font-family:
+      Inter,
+      'SF Pro Display',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      'PingFang SC',
+      'Microsoft YaHei',
+      'Noto Sans CJK SC',
+      sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+  button,
+  input {
+    font: inherit;
+  }
+  /* 浏览器默认给 code/pre 指定通用等宽字体，会覆盖继承的字体，这里统一。 */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  .tok-kw {
+    color: var(--code-kw);
+    font-weight: 600;
+  }
+  .tok-num {
+    color: var(--code-num);
+  }
+  .tok-str {
+    color: var(--code-str);
+  }
+  .tok-com {
+    color: var(--code-com);
+    font-style: italic;
+  }
+  .tok-pre {
+    color: var(--code-pre);
+  }
+  button {
+    cursor: pointer;
+  }
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a {
+    color: var(--color-primary-hover);
+    text-decoration: none;
+  }
+  img,
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  :focus-visible {
+    outline: 3px solid #bdc8ff;
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #dce3ff;
+    color: #202a43;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

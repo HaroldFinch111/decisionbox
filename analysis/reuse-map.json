@@ -1,0 +1,257 @@
+{
+  "description": "依据产品说明 0.1 制定的模块迁移清单，优先级和目标接口均属于建议。",
+  "modules": [
+    {
+      "id": "basic-ui",
+      "name": "通用工作台组件",
+      "action": "直接复用后调整视觉",
+      "priority": "P0",
+      "target": "候选卡片容器、空状态、加载状态、人工确认弹窗",
+      "adaptation": "保留组件行为，按新品牌调整主题变量。确认已验证经验时显示来源、条件与用户确认内容。",
+      "evidence": [
+        {"path": "frontend/src/shared/ui/SectionCard.vue", "marker": "defineProps"},
+        {"path": "frontend/src/shared/ui/ConfirmDialog.vue", "marker": "function sync"},
+        {"path": "frontend/src/shared/ui/LoadState.vue", "marker": "const slow"}
+      ]
+    },
+    {
+      "id": "http-client",
+      "name": "请求、错误与上传进度",
+      "action": "直接复用通用部分",
+      "priority": "P0",
+      "target": "统一 API 客户端",
+      "adaptation": "统一新接口响应格式，移除教学与登录专用提示。uploadForm 目前强制 token，需要配合新的鉴权方案。",
+      "evidence": [
+        {"path": "frontend/src/shared/api/http.ts", "marker": "export async function request<T>"},
+        {"path": "frontend/src/shared/api/http.ts", "marker": "export function uploadForm"},
+        {"path": "frontend/src/shared/api/useAsync.ts", "marker": "export function useAsync"}
+      ],
+      "tests": ["frontend/src/shared/api/__tests__/http.spec.ts", "frontend/src/shared/api/__tests__/uploadForm.spec.ts"]
+    },
+    {
+      "id": "attachment-front",
+      "name": "资料上传草稿与文件卡片",
+      "action": "拆分鉴权依赖后复用",
+      "priority": "P0",
+      "target": "资料导入面板",
+      "adaptation": "useAttachmentDraft 保留状态与 epoch，下载函数改为注入适配器。删除 FPGA 扩展名偏好，按首版支持格式收窄。",
+      "evidence": [
+        {"path": "frontend/src/shared/files/attachments.ts", "marker": "export function useAttachmentDraft"},
+        {"path": "frontend/src/shared/ui/FileCard.vue", "marker": "const props"},
+        {"path": "frontend/src/shared/ui/FileDropOverlay.vue", "marker": "function onDrop"}
+      ],
+      "tests": ["frontend/src/shared/files/__tests__/attachments.spec.ts", "frontend/src/shared/files/__tests__/fileKinds.spec.ts"]
+    },
+    {
+      "id": "attachment-parser",
+      "name": "受限文档解析与不可变缓存",
+      "action": "改造后迁移",
+      "priority": "P0",
+      "target": "原始资料与可定位原文片段",
+      "adaptation": "补 document_revision、segment_id、页码和字符范围。保留原文件与解析版本。Linux resource、prctl、seccomp 和 killpg 需要 Linux 运行环境。",
+      "evidence": [
+        {"path": "backend/app/services/attachments/parsers.py", "marker": "def parse("},
+        {"path": "backend/app/services/attachments/service.py", "marker": "async def parse("},
+        {"path": "backend/app/services/attachments/service.py", "marker": "def context("},
+        {"path": "backend/app/services/attachments/worker.py", "marker": "def constrain("}
+      ],
+      "tests": ["backend/tests/test_attachment_parsers.py", "backend/tests/test_chat_attachments.py"]
+    },
+    {
+      "id": "private-storage",
+      "name": "私有对象存储与下载",
+      "action": "抽取接口后复用",
+      "priority": "P0",
+      "target": "原文件保留与权限下载",
+      "adaptation": "FileStorageClient 可作为 S3 适配器起点，files.py 的提交业务和权限分支不迁移。单用户本地目录实现是可选方案。",
+      "evidence": [
+        {"path": "backend/app/services/files.py", "marker": "class FileStorageClient"},
+        {"path": "backend/app/services/attachments/service.py", "marker": "async def download("}
+      ],
+      "tests": ["backend/tests/test_storage_resilience.py", "backend/tests/test_retained_file_access.py"]
+    },
+    {
+      "id": "durable-runs",
+      "name": "幂等任务、领取与重启恢复",
+      "action": "抽取状态机并替换业务依赖",
+      "priority": "P0",
+      "target": "资料提取与对照任务",
+      "adaptation": "保留请求摘要、租约、attempts 和旧执行结果隔离，移除考试、题库和课程额度依赖。当前 SQL 依赖 PostgreSQL advisory lock 与 skip_locked。",
+      "evidence": [
+        {"path": "backend/app/services/tutor/service.py", "marker": "async def accept("},
+        {"path": "backend/app/services/tutor/service.py", "marker": "async def claim("},
+        {"path": "backend/app/services/ai_runs.py", "marker": "async def recover("},
+        {"path": "backend/app/services/ai_runs.py", "marker": "def owns_attempt("}
+      ],
+      "tests": ["backend/tests/test_tutor_restart.py", "backend/tests/test_background_cancellation.py"]
+    },
+    {
+      "id": "task-progress",
+      "name": "任务进度、轮询与事件游标",
+      "action": "改造后复用",
+      "priority": "P0",
+      "target": "刷新后恢复审阅任务进度",
+      "adaptation": "首版可沿用前端轮询。原页面并未使用 SSE 主动连接，后端另有 SSE 事件接口，且屏蔽正文 delta。阶段文案替换为资料审阅阶段。",
+      "evidence": [
+        {"path": "frontend/src/features/tutor/TutorPage.vue", "marker": "function poll("},
+        {"path": "backend/app/api/routes/tutor.py", "marker": "async def stream("},
+        {"path": "frontend/src/features/tutor/tutor.ts", "marker": "export const STAGE_LABEL"}
+      ],
+      "tests": ["backend/tests/test_tutor_api.py", "backend/tests/test_stream_capacity.py"]
+    },
+    {
+      "id": "model-gateway",
+      "name": "有预算的模型调用网关",
+      "action": "保留可靠性机制并替换配置",
+      "priority": "P0",
+      "target": "单个候选提取与对照模型服务",
+      "adaptation": "原实现绑定硅基流动、教学隐私策略和用量记录。需要供应商适配器、严格候选 schema、显式出站确认和有限重试。",
+      "evidence": [
+        {"path": "backend/app/services/tutor/model_gateway.py", "marker": "class Budget"},
+        {"path": "backend/app/services/tutor/model_gateway.py", "marker": "class ModelGateway"},
+        {"path": "backend/app/services/tutor/model_gateway.py", "marker": "async def call("},
+        {"path": "backend/app/services/agents/keys.py", "marker": "def agent_key("}
+      ],
+      "tests": ["backend/tests/test_agent_call_reliability.py", "backend/tests/test_tutor_pipeline_reliability.py"]
+    },
+    {
+      "id": "profile-evidence",
+      "name": "证据画像与逐字校验",
+      "action": "迁移校验思想并重建字段模型",
+      "priority": "P0",
+      "target": "画像条目与经验草案",
+      "adaptation": "grounded 校验值得借用。原字段是语言、板卡与时间，无法表达现行方法、条件、漏洞和验证状态。不能把原自动写入行为直接迁移。",
+      "evidence": [
+        {"path": "backend/app/services/agents/profile.py", "marker": "class Proposal"},
+        {"path": "backend/app/services/agents/profile.py", "marker": "def grounded("},
+        {"path": "backend/app/services/agents/profile_worker.py", "marker": "current.facts ="}
+      ],
+      "tests": ["backend/tests/test_agents.py", "backend/tests/test_agent_profiles_api.py"]
+    },
+    {
+      "id": "profile-concurrency",
+      "name": "画像版本、人工更正与旧任务失效",
+      "action": "迁移并增加人工确认事务",
+      "priority": "P0",
+      "target": "ProfileRevision 与提案确认",
+      "adaptation": "revision 阻止过期写入，generation 阻止删除或重置后的旧任务复活。AI 只写 Proposal，确认接口校验版本后追加经验和事件。",
+      "evidence": [
+        {"path": "backend/app/services/agents/profile_store.py", "marker": "async def patch("},
+        {"path": "backend/app/services/agents/profile_store.py", "marker": "row.generation ="},
+        {"path": "backend/app/db/models/tutor.py", "marker": "class TutorProfile("}
+      ],
+      "tests": ["backend/tests/test_agent_profiles_api.py", "backend/tests/test_agent_round3.py"]
+    },
+    {
+      "id": "citations",
+      "name": "来源编号、引用渲染与跳转",
+      "action": "改造为本地原文定位",
+      "priority": "P0",
+      "target": "候选依据与原文联动",
+      "adaptation": "来源由服务端提供，沿用引用重编号与代码区域避让。现有引用可证明编号存在，不能证明观点受原文支持。需要逐字片段和位置校验。",
+      "evidence": [
+        {"path": "backend/app/services/tutor/boundaries.py", "marker": "def apply_citations("},
+        {"path": "frontend/src/features/tutor/markdown.ts", "marker": "export function renderAnswer("},
+        {"path": "frontend/src/features/tutor/tutor.ts", "marker": "export function focusCitation("},
+        {"path": "frontend/src/features/tutor/components/SourceList.vue", "marker": "const props"}
+      ],
+      "tests": ["backend/tests/test_ross_citations.py", "frontend/src/features/tutor/__tests__/tutor.spec.ts"]
+    },
+    {
+      "id": "document-preview",
+      "name": "私有 PDF 逐页预览",
+      "action": "复用并扩展受控页码",
+      "priority": "P1",
+      "target": "资料核对面板",
+      "adaptation": "当前单页 canvas 没有可选文字层或引文高亮，页码是内部状态。增加受控 page 属性或暴露跳页能力，文字高亮需另做文本层。",
+      "evidence": [
+        {"path": "frontend/src/shared/ui/PdfViewer.vue", "marker": "function render("},
+        {"path": "frontend/scripts/prepare-pdfjs.mjs", "marker": "for (const directory"}
+      ]
+    },
+    {
+      "id": "human-review",
+      "name": "不可变内容版本与人工确认",
+      "action": "迁移版本结构并重写业务",
+      "priority": "P0",
+      "target": "候选版本、判断历史与经验确认",
+      "adaptation": "借鉴内容版本、尝试记录、人工动作分表以及 revision/version 冲突校验。社区发布语义改为个人经验确认，身份与通知分支删除。",
+      "evidence": [
+        {"path": "backend/app/db/models/forum.py", "marker": "class ForumRevision("},
+        {"path": "backend/app/db/models/forum.py", "marker": "class ForumModerationAction("},
+        {"path": "backend/app/services/forum_moderation/review.py", "marker": "def check_current("},
+        {"path": "backend/app/services/forum_moderation/review.py", "marker": "async def decide("}
+      ],
+      "tests": ["backend/tests/test_forum_moderation.py", "backend/tests/test_reference_revisions.py"]
+    },
+    {
+      "id": "review-queue",
+      "name": "带版本的批量审阅与可恢复筛除队列",
+      "action": "迁移交互规则",
+      "priority": "P1",
+      "target": "候选筛选、批量标记与回看",
+      "adaptation": "保留 expected_version、冲突刷新与 AI 建议独立展示。首版不自动隐藏反例，不使用总质量分替代用户判断。",
+      "evidence": [
+        {"path": "frontend/src/features/admin/circleReview.ts", "marker": "const batchItems"},
+        {"path": "frontend/src/features/admin/circleReview.ts", "marker": "export function aiView("},
+        {"path": "frontend/src/features/admin/AdminCircle.vue", "marker": "<script"}
+      ],
+      "tests": ["frontend/src/features/admin/__tests__/circleReview.spec.ts", "backend/tests/test_circle_moderation_rescreen.py"]
+    },
+    {
+      "id": "conversation-memory",
+      "name": "按原文片段保留会话记忆",
+      "action": "后置并替换主题规则",
+      "priority": "P2",
+      "target": "长任务中的补充讨论",
+      "adaptation": "借用选择原文编号、预算淘汰和压缩失败保留历史。不能把 3200 字符压缩记忆作为原始资料或证据库。",
+      "evidence": [
+        {"path": "backend/app/services/agents/compression.py", "marker": "class Selection("},
+        {"path": "backend/app/services/agents/compression.py", "marker": "async def compress("},
+        {"path": "backend/app/services/agents/compression_worker.py", "marker": "async def"}
+      ],
+      "tests": ["backend/tests/test_background_compression.py", "backend/tests/test_long_chat_fixes.py"]
+    },
+    {
+      "id": "workbench-layout",
+      "name": "多面板工作台与列表详情联动",
+      "action": "借用布局结构并重建导航",
+      "priority": "P1",
+      "target": "原文、候选与个人经验的三栏工作台",
+      "adaptation": "参考 LabWorkbench 和提交记录的面板滚动及窄屏切换。保留低干扰布局，新建任务导航，排除教学角色、校徽和板卡装饰。",
+      "evidence": [
+        {"path": "frontend/src/features/lab/LabWorkbench.vue", "marker": "<script"},
+        {"path": "frontend/src/shared/styles/theme.css", "marker": "@layer tokens"},
+        {"path": "frontend/src/shared/styles/components.css", "marker": ".page-grid"}
+      ],
+      "tests": ["frontend/src/features/lab/__tests__/workbench.spec.ts"]
+    },
+    {
+      "id": "answer-feedback",
+      "name": "轻量反馈与撤销",
+      "action": "改造为候选判断模型",
+      "priority": "P1",
+      "target": "六种候选判断与原因",
+      "adaptation": "保留重复点击撤销与原因选择交互。原点赞字段不能表达条件性有用、冲突、依据不足等，也不会直接进入模型上下文，需另建同意使用反馈规则。",
+      "evidence": [
+        {"path": "frontend/src/features/tutor/feedback.ts", "marker": "export function pick("},
+        {"path": "frontend/src/features/tutor/components/FeedbackBar.vue", "marker": "<script"}
+      ],
+      "tests": ["frontend/src/features/tutor/__tests__/feedback.spec.ts", "backend/tests/test_tutor_run_feedback.py"]
+    },
+    {
+      "id": "privacy-boundary",
+      "name": "出站最小化与日志控制",
+      "action": "迁移原则并按新资料类型复审",
+      "priority": "P0",
+      "target": "模型资料发送预览与隐私边界",
+      "adaptation": "原 Privacy 针对学号、姓名等教学身份，不保证覆盖私人文档信息。原样摘录校验与脱敏结果须分别记录，模型输入仍可能包含正文中的个人信息。",
+      "evidence": [
+        {"path": "backend/app/services/tutor/boundaries.py", "marker": "class Privacy"},
+        {"path": "backend/app/services/tutor/model_gateway.py", "marker": "trust_env=False"},
+        {"path": "backend/app/services/agents/profile_worker.py", "marker": "不记录异常正文"}
+      ],
+      "tests": ["backend/tests/test_ai_egress.py", "backend/tests/test_tutor_boundaries.py"]
+    }
+  ]
+}
