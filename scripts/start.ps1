@@ -37,7 +37,7 @@ if (Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyCont
 }
 Write-Host ''
 Write-Host '决策箱已准备就绪，请在浏览器打开 http://127.0.0.1:8765'
-Write-Host '本窗口保持运行，按 Ctrl+C 停止服务。默认不调用云端模型。'
+Write-Host '本窗口保持运行，按 Ctrl+C 停止服务。发送消息会按已保存的模型配置调用服务。'
 Write-Host ''
 & $python -m uvicorn backend.app:create_app --factory --host 127.0.0.1 --port 8765 --workers 1
 exit $LASTEXITCODE

@@ -16,7 +16,7 @@ from backend.parser_worker import parse
 
 @pytest.fixture
 def system(tmp_path):
-    app = create_app(tmp_path, testing=True, start_worker=False)
+    app = create_app(tmp_path, testing=True, start_worker=False, with_seed=True)
     with TestClient(app, headers={'X-Decisionbox-Client': 'local-web'}) as client:
         yield client, app
 
@@ -86,7 +86,7 @@ def test_complete_workflow_and_restart(system, tmp_path):
     detail = data(client.get(f"/api/experiences/{saved['id']}"))
     assert detail['status'] == 'hypothesis' and len(detail['validations']) == 1
     assert data(client.get('/api/profile'))['revision'] == 1
-    new_app = create_app(tmp_path, testing=True, start_worker=False)
+    new_app = create_app(tmp_path, testing=True, start_worker=False, with_seed=True)
     with TestClient(new_app, headers={'X-Decisionbox-Client': 'local-web'}) as other:
         assert len(data(other.get(f"/api/experiences/{saved['id']}"))['validations']) == 1
         assert len(data(other.get('/api/tasks'))) == 2
@@ -300,7 +300,7 @@ def test_pdf_parser_real_text_and_rejections():
 
 
 def test_background_worker_and_production_assets(tmp_path):
-    app=create_app(tmp_path,testing=True,start_worker=True)
+    app=create_app(tmp_path,testing=True,start_worker=True,with_seed=True)
     with TestClient(app,headers={'X-Decisionbox-Client':'local-web'}) as client:
         t=task(client);add_text(client,t['id'])
         data(client.post(f"/api/tasks/{t['id']}/runs",json={'request_id':'background-worker-test'}))

@@ -75,7 +75,6 @@ class Database:
                 CREATE INDEX IF NOT EXISTS ix_docs_task ON documents(task_id);
                 CREATE INDEX IF NOT EXISTS ix_candidates_task ON candidates(task_id);
                 CREATE INDEX IF NOT EXISTS ix_run_state ON runs(state, created_at);
-                PRAGMA user_version=1;
             ''')
             db.execute('INSERT OR IGNORE INTO settings VALUES(1, ?)', (encode({
                 'mode': 'local', 'api_base': 'https://api.openai.com/v1', 'model': ''

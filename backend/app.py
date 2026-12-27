@@ -44,6 +44,8 @@ class LocalSecurity:
         api = scope['path'].startswith('/api/') and scope['path'] != '/api/health'
         if api and headers.get(b'x-decisionbox-client') != b'local-web':
             error = (403, '请通过决策箱本机界面访问。')
+        if api and not self.testing and not scope['path'].startswith('/api/v3/') and scope['path'] not in {'/api/settings', '/api/export'}:
+            error = (410, '旧版流程已归档，请使用新版领域对话。')
         if error:
             return await JSONResponse({'detail': error[1]}, status_code=error[0])(scope, receive, send)
         # 在 multipart 解析前限制整个请求，即便使用 chunked 传输也执行实际长度检查。
@@ -77,20 +79,24 @@ class LocalSecurity:
         await self.app(scope, receive, secured_send)
 
 
-def create_app(data_dir=None, testing=False, start_worker=True, with_seed=True):
+def create_app(data_dir=None, testing=False, start_worker=True, with_seed=False):
     database = Database(Path(data_dir or os.environ.get('DECISIONBOX_DATA', ROOT / 'data')))
     if with_seed:
         seed(database)
     runner = Runner(database)
+    agent_runner = None
 
     @asynccontextmanager
     async def lifespan(app):
         if start_worker:
-            runner.start()
+            agent_runner.start()
+            if testing and with_seed:
+                runner.start()
         yield
+        agent_runner.stop()
         runner.stop()
 
-    app = FastAPI(title='决策箱', version='0.2.0', lifespan=lifespan,
+    app = FastAPI(title='决策箱', version='0.3.0', lifespan=lifespan,
                   docs_url='/api/docs' if testing else None, redoc_url=None)
     app.state.database, app.state.runner = database, runner
     app.add_middleware(LocalSecurity, testing=testing)
@@ -120,7 +126,7 @@ def create_app(data_dir=None, testing=False, start_worker=True, with_seed=True):
 
     @app.get('/api/health')
     def health():
-        return ok({'version': '0.2.0', 'storage': 'SQLite', 'mode': database.settings()['mode']})
+        return ok({'version': app.version, 'storage': 'SQLite', 'mode': database.settings()['mode']})
 
     @app.get('/api/tasks')
     def list_tasks():
@@ -376,7 +382,7 @@ def create_app(data_dir=None, testing=False, start_worker=True, with_seed=True):
         data = value.model_dump(exclude={'api_key', 'clear_key'})
         path = database.directory / 'api-key.txt'
         with database.transaction() as db:
-            if db.execute("SELECT 1 FROM runs WHERE state IN ('queued','running')").fetchone():
+            if (testing and db.execute("SELECT 1 FROM runs WHERE state IN ('queued','running')").fetchone()) or db.execute("SELECT 1 FROM agent_jobs WHERE state IN ('queued','running')").fetchone():
                 raise HTTPException(409, '请等待提取完成或先取消，再修改模型设置。')
             if value.clear_key:
                 path.unlink(missing_ok=True)
@@ -396,6 +402,9 @@ def create_app(data_dir=None, testing=False, start_worker=True, with_seed=True):
         return JSONResponse({'format': 'decisionbox-1', 'exported_at': now(), 'data': data,
                              'note': '包含规范化正文和审阅记录，不含 API 密钥、原始二进制文件。原文件可分别下载。'},
                             headers={'Content-Disposition': 'attachment; filename="decisionbox-export.json"'})
+
+    from .agent_api import install
+    agent_runner = install(app, database)
 
     @app.get('/{path:path}')
     def frontend(path: str):

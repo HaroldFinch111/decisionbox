@@ -22,3 +22,11 @@ Copyright (c) 2026 YaomoHuanyue
 ## 第三方依赖
 
 Vue、Vue Router、Vite、Lucide、FastAPI、Uvicorn、httpx、pypdf、defusedxml 等依赖各自适用其原始许可。确切依赖版本记录在前后端锁文件中，不能用上游项目许可替代依赖自己的许可。
+
+## 设计技能与配色检查
+
+用户提供的 Apple Design Skill 保留在 `.agents/skills/apple-design/`，包含设计参考与 `scripts/contrast.mjs` 配色检查工具。技能代码及其原创文本采用 MIT License，Copyright (c) 2026 Peilin Wu，完整许可与来源说明分别保存在该目录的 `LICENSE` 和 `NOTICE.md`。其中 Apple HIG 文本的权利说明单独列于 `NOTICE.md`，不包含在技能的 MIT 授权范围内。
+
+## v0.3 新增实现
+
+`backend/agent_store.py`、`agent_runner.py`、`agent_model.py` 和 `agent_api.py` 在本地新建，延续上游 tutor 服务的请求幂等、事务领取与上下文边界设计，参考 ai_runs 的重启隔离和 agents/profile 的严格输出校验。模型无权写验证状态或确认草案。新聊天界面使用原有 HTTP 封装，新增界面组件和样式未复制上游教学页面。
