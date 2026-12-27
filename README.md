@@ -92,4 +92,4 @@ node scripts/check-contrast.mjs
 - [参考工程拆解与迁移方案](C:/Users/nosta/Desktop/决策箱/docs/参考工程拆解与迁移方案.md)
 - [第三方来源与许可](C:/Users/nosta/Desktop/决策箱/THIRD_PARTY_NOTICES.md)
 
-参考仓库只在本机读取，未进行远程修改。保留其任务幂等、事务领取、恢复隔离、严格证据校验与人工确认的设计思路，新增领域对话服务。上游许可为 MIT + NO CLAUDE，LicenseRef-MITNC-1.0，完整文本随应用保留。项目托管于用户自己的私有仓库 [HaroldFinch111/decisionbox](https://github.com/HaroldFinch111/decisionbox)。密钥、数据库、原始资料、升级备份和本机参考快照均不纳入版本控制。
+参考仓库只在本机读取，未进行远程修改。保留其任务幂等、事务领取、恢复隔离、严格证据校验与人工确认的设计思路，新增领域对话服务。上游许可为 MIT + NO CLAUDE，LicenseRef-MITNC-1.0，完整文本随应用保留。项目代码托管于用户自己的公开仓库 [HaroldFinch111/decisionbox](https://github.com/HaroldFinch111/decisionbox)，默认分支为 `main`，仓库首页展示该分支的最新提交。密钥、数据库、原始资料、升级备份和本机参考快照均不纳入版本控制。仓库公开不会自动部署本机网站。
